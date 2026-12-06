@@ -6,6 +6,6 @@
 .DS_Store
 Thumbs.db
 
-film/assets/*.wav
+/film/
 
-/media/Galaxy_World_Magic_Circle_Art.mp4
+/media/

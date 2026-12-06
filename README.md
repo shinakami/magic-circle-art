@@ -1,6 +1,6 @@
 # Magic Circle Art
 
-Five reproducible mathematical art projects built with Python, SVG, and GLSL. Includes Chinese source comments, editing guides, PNG/SVG artwork, MP4/GIF loops, and portfolio-film rendering source.
+Five reproducible mathematical art projects built with Python, SVG, and GLSL. Includes Chinese source comments, editing guides, PNG/SVG artwork, and MP4/GIF loops.
 
 五個非生成式數學魔法陣藝術專案，包含中文程式註解、參數修改說明，以及每個作品的 PNG／SVG 成圖樣版。
 
@@ -64,13 +64,3 @@ Each loop uses original SVG layers with periodic rotation, breathing light, orbi
 - **tree-of-life**: [4K MP4](projects/tree-of-life/samples/Tree_of_Life_Loop.mp4) · [GIF](projects/tree-of-life/samples/Tree_of_Life_Loop.gif)
 - **orbital-station**: [4K MP4](projects/orbital-station/samples/Orbital_Station_Loop.mp4) · [GIF](projects/orbital-station/samples/Orbital_Station_Loop.gif)
 - **planetary-grimoire**: [4K MP4](projects/planetary-grimoire/samples/Planetary_Grimoire_Loop.mp4) · [GIF](projects/planetary-grimoire/samples/Planetary_Grimoire_Loop.gif)
-
-## Galaxy World / 作品介紹影片
-
-![Film layout](media/film_preview.jpg)
-
-[Rendering source and instructions](film/README.md)
-
-介紹影片成品不隨儲存庫提供，可使用製作程式在本機輸出。
-
-完整曲長約 2 分 12 秒，1080p / 30fps。五個作品從幾何生成與連線發展成完整動態；Python 與 GLSL 分區呈現，使用 58 段實際專案原始碼。
