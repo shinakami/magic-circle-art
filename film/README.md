@@ -7,7 +7,7 @@
 1. Install Python 3.12 and an OpenGL 3.3-capable graphics driver.
 2. Put your local `Galaxy World.wav` in `film/assets/`, or set the `GALAXY_WORLD_AUDIO` environment variable to its absolute path. The standalone WAV is not included.
 3. Double-click `Run.cmd`. Dependencies are installed into `film/.venv`.
-4. Results appear in `outputs/galaxy_world_film/editorial/` at the repository root. The existing published example is not overwritten.
+4. Results appear in `outputs/galaxy_world_film/editorial/` at the repository root. The completed film is generated locally and is not included in this repository.
 
 `Run.cmd --preview` renders preview stills. `Run.cmd --scene 0` renders only the first chapter (indices 0–4); omit flags to render and combine all five chapters with the complete music track.
 
@@ -23,4 +23,4 @@
 
 Python assembles vector geometry and schedules the film; the projects’ actual `animation_*.glsl` files render cloud movement, local rotation and orbital particles. All visuals are non-generative.
 
-[Watch/download the current film](../media/Galaxy_World_Magic_Circle_Art.mp4)
+介紹影片 MP4 已從目前版本移除；製作程式保留，可依上述步驟自行輸出。
