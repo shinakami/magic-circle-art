@@ -1,0 +1,2406 @@
+[
+  {
+    "project": "original-reference",
+    "file": "design_orbital_dense.py",
+    "label": "CIRCULAR ORBITS / arc()",
+    "source_lines": [
+      [
+        44,
+        "def arc(cx, cy, r, start=0, end=360, w=0.6, a=0.65, dash=None):"
+      ],
+      [
+        45,
+        "    path("
+      ],
+      [
+        46,
+        "        ["
+      ],
+      [
+        47,
+        "            point(cx, cy, r, math.radians(start + (end - start) * i / 720))"
+      ],
+      [
+        48,
+        "            for i in range(721)"
+      ],
+      [
+        49,
+        "        ],"
+      ],
+      [
+        50,
+        "        w,"
+      ],
+      [
+        51,
+        "        a,"
+      ],
+      [
+        52,
+        "        dash=dash,"
+      ]
+    ],
+    "first": 44,
+    "last": 52,
+    "source_sha256": "025800defbfb2b2c5b9c1a838f89acd5c986285286c588ee8d14351873fe9240"
+  },
+  {
+    "project": "original-reference",
+    "file": "design_orbital_dense.py",
+    "label": "SEVEN-POINT + FIVE-POINT SEALS",
+    "source_lines": [
+      [
+        154,
+        "for n, k, r in [(7, 2, 180), (5, 2, 126)]:"
+      ],
+      [
+        155,
+        "    path("
+      ],
+      [
+        156,
+        "        [point(cx, cy, r, 2 * math.pi * ((j * k) % n) / n - 0.8) for j in range(n + 1)],"
+      ],
+      [
+        157,
+        "        0.6,"
+      ],
+      [
+        158,
+        "        0.52,"
+      ],
+      [
+        159,
+        "    )"
+      ]
+    ],
+    "first": 154,
+    "last": 159,
+    "source_sha256": "025800defbfb2b2c5b9c1a838f89acd5c986285286c588ee8d14351873fe9240"
+  },
+  {
+    "project": "original-reference",
+    "file": "design_orbital_dense.py",
+    "label": "SHARED NODES / STRAIGHT NETWORK",
+    "source_lines": [
+      [
+        142,
+        "for indexes in ["
+      ],
+      [
+        143,
+        "    (0, 1, 3, 4, 6, 7, 9, 10, 0),"
+      ],
+      [
+        144,
+        "    (1, 2, 4, 5, 6),"
+      ],
+      [
+        145,
+        "    (10, 2, 7),"
+      ],
+      [
+        146,
+        "    (3, 2, 9),"
+      ],
+      [
+        147,
+        "    (0, 2, 8, 6),"
+      ],
+      [
+        148,
+        "]:"
+      ],
+      [
+        149,
+        "    path([nodes[i] for i in indexes], 0.55, 0.44)"
+      ],
+      [
+        150,
+        "for x, y in nodes:"
+      ],
+      [
+        151,
+        "    dot(x, y, 1.8)"
+      ]
+    ],
+    "first": 142,
+    "last": 151,
+    "source_sha256": "025800defbfb2b2c5b9c1a838f89acd5c986285286c588ee8d14351873fe9240"
+  },
+  {
+    "project": "original-reference",
+    "file": "animate.py",
+    "label": "Local seal centers",
+    "source_lines": [
+      [
+        10,
+        "CENTERS = ["
+      ],
+      [
+        11,
+        "    (486, 409, 222),"
+      ],
+      [
+        12,
+        "    (946, 220, 99),"
+      ],
+      [
+        13,
+        "    (1185, 531, 66),"
+      ],
+      [
+        14,
+        "    (278, 94, 40),"
+      ],
+      [
+        15,
+        "    (78, 470, 26),"
+      ],
+      [
+        16,
+        "    (720, 598, 31),"
+      ],
+      [
+        17,
+        "    (915, 646, 19),"
+      ],
+      [
+        18,
+        "]"
+      ],
+      [
+        20,
+        "DURATION = 12"
+      ],
+      [
+        21,
+        "FPS = 25"
+      ],
+      [
+        22,
+        "WIDTH = 3840"
+      ]
+    ],
+    "first": 10,
+    "last": 22,
+    "sha256": "aa4170d6bd8996a7080478a0db76618e7b68f54bd0d23b1f37c2bce1816c568d"
+  },
+  {
+    "project": "original-reference",
+    "file": "loop_renderer.py",
+    "label": "Rotation and breathing",
+    "source_lines": [
+      [
+        208,
+        "            angle = rotation * math.sin(phase + i * 0.65) + 0.025 * math.sin("
+      ],
+      [
+        209,
+        "                2 * phase + i"
+      ],
+      [
+        210,
+        "            )"
+      ],
+      [
+        211,
+        "            zoom = 1 + 0.012 * math.sin(phase + i * 0.8)"
+      ],
+      [
+        212,
+        "            layer_shader[\"shine\"] = 1.0"
+      ],
+      [
+        213,
+        "            draw_layer("
+      ]
+    ],
+    "first": 208,
+    "last": 213,
+    "sha256": "3869a35a7e75161d5ea0ea87e221c2281724474dc48f46c0dd906522ce715782"
+  },
+  {
+    "project": "original-reference",
+    "file": "animation_background.glsl",
+    "label": "Nebula displacement",
+    "source_lines": [
+      [
+        11,
+        "  vec2 flow = flow_amount * .028 *"
+      ],
+      [
+        12,
+        "              vec2(sin(q.y * 9. + phase) + .4 * cos(q.x * 13. - phase * 2.),"
+      ],
+      [
+        13,
+        "                   cos(q.x * 8. - phase) + .4 * sin(q.y * 14. + phase * 2.));"
+      ],
+      [
+        14,
+        "  vec3 a = texture(neb, clamp(q + flow, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        15,
+        "  vec3 b = texture(neb, clamp(q - flow * .55, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ]
+    ],
+    "first": 11,
+    "last": 19,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "original-reference",
+    "file": "animation_background.glsl",
+    "label": "Light and cloud mixing",
+    "source_lines": [
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ],
+      [
+        25,
+        "}"
+      ]
+    ],
+    "first": 19,
+    "last": 26,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "original-reference",
+    "file": "animation_background.glsl",
+    "label": "Periodic atmosphere",
+    "source_lines": [
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ]
+    ],
+    "first": 16,
+    "last": 24,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "original-reference",
+    "file": "animation_layer.glsl",
+    "label": "Local rotation",
+    "source_lines": [
+      [
+        10,
+        "  vec2 p = (uv - center) * vec2(1600., 900.);"
+      ],
+      [
+        11,
+        "  mat2 r = mat2(cos(angle), sin(angle), -sin(angle), cos(angle));"
+      ],
+      [
+        12,
+        "  vec2 t = center + r * p / zoom / vec2(1600., 900.);"
+      ],
+      [
+        13,
+        "  vec4 col = texture(layer, t);"
+      ],
+      [
+        14,
+        "  if (any(lessThan(t, vec2(0.))) || any(greaterThan(t, vec2(1.))))"
+      ],
+      [
+        15,
+        "    col = vec4(0.);"
+      ],
+      [
+        16,
+        "  float theta = atan(p.y, p.x);"
+      ],
+      [
+        17,
+        "  float sweep = pow(.5 + .5 * cos(theta - phase * 2. - length(p) * .014), 24.);"
+      ]
+    ],
+    "first": 10,
+    "last": 17,
+    "sha256": "6ce27c5d472103666b99fbb36c43e1eb7147784566c2ceb16f9211d22cffae73"
+  },
+  {
+    "project": "original-reference",
+    "file": "animation_sparks.glsl",
+    "label": "Orbiting lights",
+    "source_lines": [
+      [
+        33,
+        "      float a = phase * (1. + mod(n, 2.)) + n + float(j) * 2.0943951;"
+      ],
+      [
+        34,
+        "      vec2 orbit = vec2(cos(a), sin(a)) * (rr * (.72 + float(j) * .18));"
+      ],
+      [
+        35,
+        "      vec2 d = p - orbit;"
+      ],
+      [
+        36,
+        "      float spark = exp(-dot(d, d) * .45) + .14 * exp(-dot(d, d) * .025);"
+      ],
+      [
+        37,
+        "      col += mix(vec3(.48, .76, 1.), vec3(1., .76, .40), float(j) / 2.) * spark;"
+      ],
+      [
+        38,
+        "    }"
+      ],
+      [
+        39,
+        "    float streak = exp(-pow((r - rr) / .8, 2.)) *"
+      ]
+    ],
+    "first": 33,
+    "last": 39,
+    "sha256": "89918c309fd8fb248721316ace00aff98fa9cd46458986117285effce953c4a2"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "create_cosmos.py",
+    "label": "CONCENTRIC SEAL / RADIUS + INK",
+    "source_lines": [
+      [
+        305,
+        "for r, op, sw in ["
+      ],
+      [
+        306,
+        "    (279, 0.8, 0.85),"
+      ],
+      [
+        307,
+        "    (273, 0.6, 0.5),"
+      ],
+      [
+        308,
+        "    (265, 0.8, 0.8),"
+      ],
+      [
+        309,
+        "    (250, 0.3, 0.5),"
+      ],
+      [
+        310,
+        "    (238, 0.6, 0.6),"
+      ],
+      [
+        311,
+        "    (233, 0.3, 0.5),"
+      ],
+      [
+        312,
+        "    (192, 0.4, 0.5),"
+      ],
+      [
+        313,
+        "    (135, 0.35, 0.55),"
+      ],
+      [
+        314,
+        "    (69, 0.6, 0.65),"
+      ],
+      [
+        315,
+        "    (13, 0.7, 0.7),"
+      ],
+      [
+        316,
+        "]:"
+      ],
+      [
+        317,
+        "    circle(cx, cy, r, op, sw)"
+      ]
+    ],
+    "first": 305,
+    "last": 317,
+    "source_sha256": "42c7472fbe580a21f6c5840d342f88ba9b2838f4b605e71bbc42c748a2d5a3e5"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "create_cosmos.py",
+    "label": "INTERLACED SEVEN-POINT STARS",
+    "source_lines": [
+      [
+        327,
+        "for n, step, r, rot in ["
+      ],
+      [
+        328,
+        "    (7, 3, 226, -math.pi / 2),"
+      ],
+      [
+        329,
+        "    (7, 2, 226, -math.pi / 2),"
+      ],
+      [
+        330,
+        "    (3, 1, 192, -math.pi / 2),"
+      ],
+      [
+        331,
+        "    (3, 1, 192, math.pi / 2),"
+      ],
+      [
+        332,
+        "]:"
+      ],
+      [
+        333,
+        "    pts = [polar(cx, cy, r, rot + math.tau * (i * step % n) / n) for i in range(n)]"
+      ],
+      [
+        334,
+        "    path(pts, 0.61 if n == 7 and step == 3 else 0.33, 0.7, True)"
+      ]
+    ],
+    "first": 327,
+    "last": 334,
+    "source_sha256": "42c7472fbe580a21f6c5840d342f88ba9b2838f4b605e71bbc42c748a2d5a3e5"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "create_cosmos.py",
+    "label": "STRAIGHT SIX-POINT INNER SEAL",
+    "source_lines": [
+      [
+        340,
+        "for phase in [0, math.pi / 6]:"
+      ],
+      [
+        342,
+        "    pts = ["
+      ],
+      [
+        343,
+        "        polar(cx, cy, 133 if i % 2 == 0 else 69, -math.pi / 2 + phase + i * math.pi / 6)"
+      ],
+      [
+        344,
+        "        for i in range(12)"
+      ],
+      [
+        345,
+        "    ]"
+      ],
+      [
+        346,
+        "    path(pts, 0.8 if phase == 0 else 0.3, 0.75, True)"
+      ]
+    ],
+    "first": 340,
+    "last": 346,
+    "source_sha256": "42c7472fbe580a21f6c5840d342f88ba9b2838f4b605e71bbc42c748a2d5a3e5"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "create_cosmos.py",
+    "label": "PERIODIC CONNECTION FUNCTION",
+    "source_lines": [
+      [
+        210,
+        "def periodic_position(t):"
+      ],
+      [
+        211,
+        "    u = (t % math.tau) * N / math.tau"
+      ],
+      [
+        212,
+        "    i = int(math.floor(u))"
+      ],
+      [
+        213,
+        "    f = u - i"
+      ],
+      [
+        214,
+        "    return (1 - f) * ring[i] + f * ring[(i + 1) % N]"
+      ]
+    ],
+    "first": 210,
+    "last": 214,
+    "source_sha256": "42c7472fbe580a21f6c5840d342f88ba9b2838f4b605e71bbc42c748a2d5a3e5"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "create_cosmos.py",
+    "label": "PERIODIC CIRCUIT / DRAW EDGES",
+    "source_lines": [
+      [
+        220,
+        "for h in range(N):"
+      ],
+      [
+        221,
+        "    i, j = order[h], order[(h + 1) % N]"
+      ],
+      [
+        222,
+        "    a = np.array(nodes[i][:2], dtype=float)"
+      ],
+      [
+        223,
+        "    b = np.array(nodes[j][:2], dtype=float)"
+      ],
+      [
+        224,
+        "    unit = (b - a) / np.linalg.norm(b - a)"
+      ],
+      [
+        225,
+        "    start = a + unit * nodes[i][2]"
+      ],
+      [
+        226,
+        "    end = b - unit * nodes[j][2]"
+      ],
+      [
+        228,
+        "    assert np.allclose(periodic_position(h * math.tau / N), a)"
+      ],
+      [
+        230,
+        "    opacity = 0.33 if np.linalg.norm(b - a) > 800 else 0.51"
+      ],
+      [
+        231,
+        "    line(*start, *end, opacity, 0.65)"
+      ]
+    ],
+    "first": 220,
+    "last": 231,
+    "source_sha256": "42c7472fbe580a21f6c5840d342f88ba9b2838f4b605e71bbc42c748a2d5a3e5"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "animate.py",
+    "label": "Local seal centers",
+    "source_lines": [
+      [
+        10,
+        "CENTERS = ["
+      ],
+      [
+        11,
+        "    (385, 455, 279),"
+      ],
+      [
+        12,
+        "    (120, 192, 32),"
+      ],
+      [
+        13,
+        "    (175, 733, 43),"
+      ],
+      [
+        14,
+        "    (675, 194, 23),"
+      ],
+      [
+        15,
+        "    (726, 689, 34),"
+      ],
+      [
+        16,
+        "    (1102, 204, 44),"
+      ],
+      [
+        17,
+        "    (1305, 633, 61),"
+      ],
+      [
+        18,
+        "    (1464, 352, 29),"
+      ],
+      [
+        19,
+        "]"
+      ],
+      [
+        21,
+        "DURATION = 12"
+      ],
+      [
+        22,
+        "FPS = 25"
+      ]
+    ],
+    "first": 10,
+    "last": 22,
+    "sha256": "e7572d2e5256ad439084a1b76ae8cda43afef6aedec668af059e6996be2c5652"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "loop_renderer.py",
+    "label": "Rotation and breathing",
+    "source_lines": [
+      [
+        208,
+        "            angle = rotation * math.sin(phase + i * 0.65) + 0.025 * math.sin("
+      ],
+      [
+        209,
+        "                2 * phase + i"
+      ],
+      [
+        210,
+        "            )"
+      ],
+      [
+        211,
+        "            zoom = 1 + 0.012 * math.sin(phase + i * 0.8)"
+      ],
+      [
+        212,
+        "            layer_shader[\"shine\"] = 1.0"
+      ],
+      [
+        213,
+        "            draw_layer("
+      ]
+    ],
+    "first": 208,
+    "last": 213,
+    "sha256": "3869a35a7e75161d5ea0ea87e221c2281724474dc48f46c0dd906522ce715782"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "animation_background.glsl",
+    "label": "Nebula displacement",
+    "source_lines": [
+      [
+        11,
+        "  vec2 flow = flow_amount * .028 *"
+      ],
+      [
+        12,
+        "              vec2(sin(q.y * 9. + phase) + .4 * cos(q.x * 13. - phase * 2.),"
+      ],
+      [
+        13,
+        "                   cos(q.x * 8. - phase) + .4 * sin(q.y * 14. + phase * 2.));"
+      ],
+      [
+        14,
+        "  vec3 a = texture(neb, clamp(q + flow, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        15,
+        "  vec3 b = texture(neb, clamp(q - flow * .55, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ]
+    ],
+    "first": 11,
+    "last": 19,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "animation_background.glsl",
+    "label": "Light and cloud mixing",
+    "source_lines": [
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ],
+      [
+        25,
+        "}"
+      ]
+    ],
+    "first": 19,
+    "last": 26,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "animation_background.glsl",
+    "label": "Periodic atmosphere",
+    "source_lines": [
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ]
+    ],
+    "first": 16,
+    "last": 24,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "animation_layer.glsl",
+    "label": "Local rotation",
+    "source_lines": [
+      [
+        10,
+        "  vec2 p = (uv - center) * vec2(1600., 900.);"
+      ],
+      [
+        11,
+        "  mat2 r = mat2(cos(angle), sin(angle), -sin(angle), cos(angle));"
+      ],
+      [
+        12,
+        "  vec2 t = center + r * p / zoom / vec2(1600., 900.);"
+      ],
+      [
+        13,
+        "  vec4 col = texture(layer, t);"
+      ],
+      [
+        14,
+        "  if (any(lessThan(t, vec2(0.))) || any(greaterThan(t, vec2(1.))))"
+      ],
+      [
+        15,
+        "    col = vec4(0.);"
+      ],
+      [
+        16,
+        "  float theta = atan(p.y, p.x);"
+      ],
+      [
+        17,
+        "  float sweep = pow(.5 + .5 * cos(theta - phase * 2. - length(p) * .014), 24.);"
+      ]
+    ],
+    "first": 10,
+    "last": 17,
+    "sha256": "6ce27c5d472103666b99fbb36c43e1eb7147784566c2ceb16f9211d22cffae73"
+  },
+  {
+    "project": "sidereal-atlas",
+    "file": "animation_sparks.glsl",
+    "label": "Orbiting lights",
+    "source_lines": [
+      [
+        33,
+        "      float a = phase * (1. + mod(n, 2.)) + n + float(j) * 2.0943951;"
+      ],
+      [
+        34,
+        "      vec2 orbit = vec2(cos(a), sin(a)) * (rr * (.72 + float(j) * .18));"
+      ],
+      [
+        35,
+        "      vec2 d = p - orbit;"
+      ],
+      [
+        36,
+        "      float spark = exp(-dot(d, d) * .45) + .14 * exp(-dot(d, d) * .025);"
+      ],
+      [
+        37,
+        "      col += mix(vec3(.48, .76, 1.), vec3(1., .76, .40), float(j) / 2.) * spark;"
+      ],
+      [
+        38,
+        "    }"
+      ],
+      [
+        39,
+        "    float streak = exp(-pow((r - rr) / .8, 2.)) *"
+      ]
+    ],
+    "first": 33,
+    "last": 39,
+    "sha256": "89918c309fd8fb248721316ace00aff98fa9cd46458986117285effce953c4a2"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "create_tree_of_life.py",
+    "label": "CENTRAL LIFE-SEAL RINGS",
+    "source_lines": [
+      [
+        237,
+        "for r, op, sw in ["
+      ],
+      [
+        238,
+        "    (270, 0.80, 1),"
+      ],
+      [
+        239,
+        "    (264, 0.45, 0.65),"
+      ],
+      [
+        240,
+        "    (253, 0.68, 0.8),"
+      ],
+      [
+        241,
+        "    (242, 0.3, 0.6),"
+      ],
+      [
+        242,
+        "    (226, 0.55, 0.7),"
+      ],
+      [
+        243,
+        "    (221, 0.27, 0.5),"
+      ],
+      [
+        244,
+        "]:"
+      ],
+      [
+        245,
+        "    circ(cx, cy, r, op, sw)"
+      ]
+    ],
+    "first": 237,
+    "last": 245,
+    "source_sha256": "5b76a6869d42eb662b110c5fd65146c1d1dc09a312c45af62557a4078dd80711"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "create_tree_of_life.py",
+    "label": "PRIMARY PENTAGRAM / FIVE VERTICES",
+    "source_lines": [
+      [
+        262,
+        "for radius, opacity, width in [(237, 0.76, 1.15), (230, 0.30, 0.55)]:"
+      ],
+      [
+        263,
+        "    vertices = ["
+      ],
+      [
+        264,
+        "        polar(cx, cy, radius, -math.pi / 2 + T * ((k * 2) % 5) / 5) for k in range(5)"
+      ],
+      [
+        265,
+        "    ]"
+      ],
+      [
+        266,
+        "    path(vertices, opacity, width, gold, True)"
+      ]
+    ],
+    "first": 262,
+    "last": 266,
+    "source_sha256": "5b76a6869d42eb662b110c5fd65146c1d1dc09a312c45af62557a4078dd80711"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "create_tree_of_life.py",
+    "label": "LIFE TREE / NODE-TO-NODE BRANCHES",
+    "source_lines": [
+      [
+        371,
+        "for i, j in life_edges:"
+      ],
+      [
+        372,
+        "    a = np.array(life_nodes[i][:2], float)"
+      ],
+      [
+        373,
+        "    b = np.array(life_nodes[j][:2], float)"
+      ],
+      [
+        374,
+        "    u = (b - a) / np.linalg.norm(b - a)"
+      ],
+      [
+        375,
+        "    start = a + u * (life_nodes[i][2] + 3)"
+      ],
+      [
+        376,
+        "    end = b - u * (life_nodes[j][2] + 3)"
+      ],
+      [
+        377,
+        "    minor = (i, j) in secondary_edges"
+      ]
+    ],
+    "first": 371,
+    "last": 377,
+    "source_sha256": "5b76a6869d42eb662b110c5fd65146c1d1dc09a312c45af62557a4078dd80711"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "create_tree_of_life.py",
+    "label": "PRIMARY + SECONDARY EDGE STYLES",
+    "source_lines": [
+      [
+        377,
+        "    minor = (i, j) in secondary_edges"
+      ],
+      [
+        378,
+        "    line("
+      ],
+      [
+        379,
+        "        start,"
+      ],
+      [
+        380,
+        "        end,"
+      ],
+      [
+        381,
+        "        0.40 if minor else (0.78 if i == 0 or j == 5 else 0.60),"
+      ],
+      [
+        382,
+        "        0.55 if minor else 0.85,"
+      ],
+      [
+        383,
+        "        gold if i == 0 or j == 5 else ink,"
+      ]
+    ],
+    "first": 377,
+    "last": 383,
+    "source_sha256": "5b76a6869d42eb662b110c5fd65146c1d1dc09a312c45af62557a4078dd80711"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "animate.py",
+    "label": "Local seal centers",
+    "source_lines": [
+      [
+        10,
+        "CENTERS = ["
+      ],
+      [
+        11,
+        "    (800, 450, 270),"
+      ],
+      [
+        12,
+        "    (300, 150, 44),"
+      ],
+      [
+        13,
+        "    (540, 185, 32),"
+      ],
+      [
+        14,
+        "    (1175, 235, 108),"
+      ],
+      [
+        15,
+        "    (1390, 148, 31),"
+      ],
+      [
+        16,
+        "    (1435, 655, 70),"
+      ],
+      [
+        17,
+        "    (1130, 755, 25),"
+      ],
+      [
+        18,
+        "    (295, 740, 51),"
+      ],
+      [
+        19,
+        "    (165, 555, 28),"
+      ],
+      [
+        20,
+        "    (514, 237, 23),"
+      ],
+      [
+        21,
+        "    (1190, 492, 67),"
+      ],
+      [
+        22,
+        "    (635, 744, 22),"
+      ]
+    ],
+    "first": 10,
+    "last": 22,
+    "sha256": "aa369c315c2fa01c512079f672dcbec8a95ef52c0000e62d842b6b82c2f84ed6"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "loop_renderer.py",
+    "label": "Rotation and breathing",
+    "source_lines": [
+      [
+        208,
+        "            angle = rotation * math.sin(phase + i * 0.65) + 0.025 * math.sin("
+      ],
+      [
+        209,
+        "                2 * phase + i"
+      ],
+      [
+        210,
+        "            )"
+      ],
+      [
+        211,
+        "            zoom = 1 + 0.012 * math.sin(phase + i * 0.8)"
+      ],
+      [
+        212,
+        "            layer_shader[\"shine\"] = 1.0"
+      ],
+      [
+        213,
+        "            draw_layer("
+      ]
+    ],
+    "first": 208,
+    "last": 213,
+    "sha256": "3869a35a7e75161d5ea0ea87e221c2281724474dc48f46c0dd906522ce715782"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "animation_background.glsl",
+    "label": "Nebula displacement",
+    "source_lines": [
+      [
+        11,
+        "  vec2 flow = flow_amount * .028 *"
+      ],
+      [
+        12,
+        "              vec2(sin(q.y * 9. + phase) + .4 * cos(q.x * 13. - phase * 2.),"
+      ],
+      [
+        13,
+        "                   cos(q.x * 8. - phase) + .4 * sin(q.y * 14. + phase * 2.));"
+      ],
+      [
+        14,
+        "  vec3 a = texture(neb, clamp(q + flow, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        15,
+        "  vec3 b = texture(neb, clamp(q - flow * .55, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ]
+    ],
+    "first": 11,
+    "last": 19,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "animation_background.glsl",
+    "label": "Light and cloud mixing",
+    "source_lines": [
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ],
+      [
+        25,
+        "}"
+      ]
+    ],
+    "first": 19,
+    "last": 26,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "animation_background.glsl",
+    "label": "Periodic atmosphere",
+    "source_lines": [
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ]
+    ],
+    "first": 16,
+    "last": 24,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "animation_layer.glsl",
+    "label": "Local rotation",
+    "source_lines": [
+      [
+        10,
+        "  vec2 p = (uv - center) * vec2(1600., 900.);"
+      ],
+      [
+        11,
+        "  mat2 r = mat2(cos(angle), sin(angle), -sin(angle), cos(angle));"
+      ],
+      [
+        12,
+        "  vec2 t = center + r * p / zoom / vec2(1600., 900.);"
+      ],
+      [
+        13,
+        "  vec4 col = texture(layer, t);"
+      ],
+      [
+        14,
+        "  if (any(lessThan(t, vec2(0.))) || any(greaterThan(t, vec2(1.))))"
+      ],
+      [
+        15,
+        "    col = vec4(0.);"
+      ],
+      [
+        16,
+        "  float theta = atan(p.y, p.x);"
+      ],
+      [
+        17,
+        "  float sweep = pow(.5 + .5 * cos(theta - phase * 2. - length(p) * .014), 24.);"
+      ]
+    ],
+    "first": 10,
+    "last": 17,
+    "sha256": "6ce27c5d472103666b99fbb36c43e1eb7147784566c2ceb16f9211d22cffae73"
+  },
+  {
+    "project": "tree-of-life",
+    "file": "animation_sparks.glsl",
+    "label": "Orbiting lights",
+    "source_lines": [
+      [
+        33,
+        "      float a = phase * (1. + mod(n, 2.)) + n + float(j) * 2.0943951;"
+      ],
+      [
+        34,
+        "      vec2 orbit = vec2(cos(a), sin(a)) * (rr * (.72 + float(j) * .18));"
+      ],
+      [
+        35,
+        "      vec2 d = p - orbit;"
+      ],
+      [
+        36,
+        "      float spark = exp(-dot(d, d) * .45) + .14 * exp(-dot(d, d) * .025);"
+      ],
+      [
+        37,
+        "      col += mix(vec3(.48, .76, 1.), vec3(1., .76, .40), float(j) / 2.) * spark;"
+      ],
+      [
+        38,
+        "    }"
+      ],
+      [
+        39,
+        "    float streak = exp(-pow((r - rr) / .8, 2.)) *"
+      ]
+    ],
+    "first": 33,
+    "last": 39,
+    "sha256": "89918c309fd8fb248721316ace00aff98fa9cd46458986117285effce953c4a2"
+  },
+  {
+    "project": "orbital-station",
+    "file": "create_orbital_station.py",
+    "label": "PERSPECTIVE / PROJECTED ORBITS",
+    "source_lines": [
+      [
+        50,
+        "def project(x, y, z=0):"
+      ],
+      [
+        51,
+        "    yy = y * math.cos(tilt) - z * math.sin(tilt)"
+      ],
+      [
+        52,
+        "    depth = y * math.sin(tilt) + z * math.cos(tilt)"
+      ],
+      [
+        53,
+        "    xx = x * math.cos(roll) - yy * math.sin(roll)"
+      ],
+      [
+        54,
+        "    yy = x * math.sin(roll) + yy * math.cos(roll)"
+      ],
+      [
+        55,
+        "    scale = 1400 / (1400 + depth)"
+      ],
+      [
+        56,
+        "    return 800 + xx * scale, 440 + yy * scale"
+      ]
+    ],
+    "first": 50,
+    "last": 56,
+    "source_sha256": "aa5c3d1c12600116f743b70ab13d18d99706300b4d22d7e2f579423b1c4f08ef"
+  },
+  {
+    "project": "orbital-station",
+    "file": "create_orbital_station.py",
+    "label": "LAYERED CYLINDRICAL DECK",
+    "source_lines": [
+      [
+        240,
+        "for z in [-64, -55, -12, 0]:"
+      ],
+      [
+        241,
+        "    for r in [233, 246, 254]:"
+      ],
+      [
+        242,
+        "        ring(r, z, width=0.85, op=0.50 if z < 0 else 0.85)"
+      ]
+    ],
+    "first": 240,
+    "last": 242,
+    "source_sha256": "aa5c3d1c12600116f743b70ab13d18d99706300b4d22d7e2f579423b1c4f08ef"
+  },
+  {
+    "project": "orbital-station",
+    "file": "create_orbital_station.py",
+    "label": "EIGHT-POINT DECK GEOMETRY",
+    "source_lines": [
+      [
+        267,
+        "for offset, step in [(0, 3), (math.pi / 8, 2)]:"
+      ],
+      [
+        268,
+        "    points = ["
+      ],
+      [
+        269,
+        "        project("
+      ],
+      [
+        270,
+        "            173 * math.cos(offset + TAU * (k * step % 8) / 8),"
+      ],
+      [
+        271,
+        "            173 * math.sin(offset + TAU * (k * step % 8) / 8),"
+      ],
+      [
+        272,
+        "            2,"
+      ],
+      [
+        273,
+        "        )"
+      ],
+      [
+        274,
+        "        for k in range(8)"
+      ],
+      [
+        275,
+        "    ]"
+      ],
+      [
+        276,
+        "    pts_path(points, '#d5e5df', 0.69, 0.85, True)"
+      ]
+    ],
+    "first": 267,
+    "last": 276,
+    "source_sha256": "aa5c3d1c12600116f743b70ab13d18d99706300b4d22d7e2f579423b1c4f08ef"
+  },
+  {
+    "project": "orbital-station",
+    "file": "create_orbital_station.py",
+    "label": "SOLAR WINGS / STRUCTURAL PANELS",
+    "source_lines": [
+      [
+        209,
+        "    opacity = decay(root + span * 0.5) * 0.85"
+      ],
+      [
+        210,
+        "    for side in [-1, 1]:"
+      ],
+      [
+        211,
+        "        lo, hi = side * 14, side * (14 + halfwidth)"
+      ],
+      [
+        212,
+        "        points = [P(root, lo), P(root + span, lo), P(root + span, hi), P(root, hi)]"
+      ]
+    ],
+    "first": 209,
+    "last": 212,
+    "source_sha256": "aa5c3d1c12600116f743b70ab13d18d99706300b4d22d7e2f579423b1c4f08ef"
+  },
+  {
+    "project": "orbital-station",
+    "file": "create_orbital_station.py",
+    "label": "DECK COLUMNS / VERTICAL CONNECTIONS",
+    "source_lines": [
+      [
+        243,
+        "for i in range(48):"
+      ],
+      [
+        244,
+        "    t = TAU * i / 48"
+      ],
+      [
+        245,
+        "    a = (246 * math.cos(t), 246 * math.sin(t), -64)"
+      ],
+      [
+        246,
+        "    b = (246 * math.cos(t), 246 * math.sin(t), 0)"
+      ],
+      [
+        247,
+        "    line(a, b, 0.46, 0.65)"
+      ]
+    ],
+    "first": 243,
+    "last": 247,
+    "source_sha256": "aa5c3d1c12600116f743b70ab13d18d99706300b4d22d7e2f579423b1c4f08ef"
+  },
+  {
+    "project": "orbital-station",
+    "file": "create_orbital_station.py",
+    "label": "STAR-TO-STATION DOCKING LINKS",
+    "source_lines": [
+      [
+        350,
+        "        distance = np.linalg.norm(chosen[i] - target)"
+      ],
+      [
+        351,
+        "        if i not in used and distance > 70 and distance < 340:"
+      ],
+      [
+        352,
+        "            alpha = 0.52 * math.exp(-distance / 490)"
+      ],
+      [
+        353,
+        "            pts_path([chosen[i], target], '#b1ced9', alpha, 0.75)"
+      ],
+      [
+        354,
+        "            dot(dock, 2.4, 0.8, '#d9e5dc')"
+      ],
+      [
+        355,
+        "            used.add(i)"
+      ],
+      [
+        356,
+        "            station_links.append((i, dock))"
+      ]
+    ],
+    "first": 350,
+    "last": 356,
+    "source_sha256": "aa5c3d1c12600116f743b70ab13d18d99706300b4d22d7e2f579423b1c4f08ef"
+  },
+  {
+    "project": "orbital-station",
+    "file": "animate.py",
+    "label": "Local seal centers",
+    "source_lines": [
+      [
+        10,
+        "CENTERS = ["
+      ],
+      [
+        11,
+        "    (800, 440, 270),"
+      ],
+      [
+        12,
+        "    (612.8649123058216, 619.1406974075448, 30.496952863532705),"
+      ],
+      [
+        13,
+        "    (1126.8334466202375, 440.461230223717, 22.30777849689039),"
+      ],
+      [
+        14,
+        "    (254.10624835983663, 350.30548739481554, 26.66636458940028),"
+      ],
+      [
+        15,
+        "    (1364.1905988592068, 79.74359290757752, 22.05900694875691),"
+      ],
+      [
+        16,
+        "]"
+      ],
+      [
+        18,
+        "DURATION = 12"
+      ],
+      [
+        19,
+        "FPS = 25"
+      ],
+      [
+        20,
+        "WIDTH = 3840"
+      ],
+      [
+        21,
+        "GIF_WIDTH = 1280"
+      ],
+      [
+        22,
+        "GIF_FPS = 12.5"
+      ]
+    ],
+    "first": 10,
+    "last": 22,
+    "sha256": "0558d7cac61dd47826ede11bffeea16c050d0d7e13a6073f7566c43f129e46fd"
+  },
+  {
+    "project": "orbital-station",
+    "file": "loop_renderer.py",
+    "label": "Rotation and breathing",
+    "source_lines": [
+      [
+        208,
+        "            angle = rotation * math.sin(phase + i * 0.65) + 0.025 * math.sin("
+      ],
+      [
+        209,
+        "                2 * phase + i"
+      ],
+      [
+        210,
+        "            )"
+      ],
+      [
+        211,
+        "            zoom = 1 + 0.012 * math.sin(phase + i * 0.8)"
+      ],
+      [
+        212,
+        "            layer_shader[\"shine\"] = 1.0"
+      ],
+      [
+        213,
+        "            draw_layer("
+      ]
+    ],
+    "first": 208,
+    "last": 213,
+    "sha256": "3869a35a7e75161d5ea0ea87e221c2281724474dc48f46c0dd906522ce715782"
+  },
+  {
+    "project": "orbital-station",
+    "file": "animation_background.glsl",
+    "label": "Nebula displacement",
+    "source_lines": [
+      [
+        11,
+        "  vec2 flow = flow_amount * .028 *"
+      ],
+      [
+        12,
+        "              vec2(sin(q.y * 9. + phase) + .4 * cos(q.x * 13. - phase * 2.),"
+      ],
+      [
+        13,
+        "                   cos(q.x * 8. - phase) + .4 * sin(q.y * 14. + phase * 2.));"
+      ],
+      [
+        14,
+        "  vec3 a = texture(neb, clamp(q + flow, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        15,
+        "  vec3 b = texture(neb, clamp(q - flow * .55, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ]
+    ],
+    "first": 11,
+    "last": 19,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "orbital-station",
+    "file": "animation_background.glsl",
+    "label": "Light and cloud mixing",
+    "source_lines": [
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ],
+      [
+        25,
+        "}"
+      ]
+    ],
+    "first": 19,
+    "last": 26,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "orbital-station",
+    "file": "animation_background.glsl",
+    "label": "Periodic atmosphere",
+    "source_lines": [
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ]
+    ],
+    "first": 16,
+    "last": 24,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "orbital-station",
+    "file": "animation_layer.glsl",
+    "label": "Local rotation",
+    "source_lines": [
+      [
+        10,
+        "  vec2 p = (uv - center) * vec2(1600., 900.);"
+      ],
+      [
+        11,
+        "  mat2 r = mat2(cos(angle), sin(angle), -sin(angle), cos(angle));"
+      ],
+      [
+        12,
+        "  vec2 t = center + r * p / zoom / vec2(1600., 900.);"
+      ],
+      [
+        13,
+        "  vec4 col = texture(layer, t);"
+      ],
+      [
+        14,
+        "  if (any(lessThan(t, vec2(0.))) || any(greaterThan(t, vec2(1.))))"
+      ],
+      [
+        15,
+        "    col = vec4(0.);"
+      ],
+      [
+        16,
+        "  float theta = atan(p.y, p.x);"
+      ],
+      [
+        17,
+        "  float sweep = pow(.5 + .5 * cos(theta - phase * 2. - length(p) * .014), 24.);"
+      ]
+    ],
+    "first": 10,
+    "last": 17,
+    "sha256": "6ce27c5d472103666b99fbb36c43e1eb7147784566c2ceb16f9211d22cffae73"
+  },
+  {
+    "project": "orbital-station",
+    "file": "animation_sparks.glsl",
+    "label": "Orbiting lights",
+    "source_lines": [
+      [
+        33,
+        "      float a = phase * (1. + mod(n, 2.)) + n + float(j) * 2.0943951;"
+      ],
+      [
+        34,
+        "      vec2 orbit = vec2(cos(a), sin(a)) * (rr * (.72 + float(j) * .18));"
+      ],
+      [
+        35,
+        "      vec2 d = p - orbit;"
+      ],
+      [
+        36,
+        "      float spark = exp(-dot(d, d) * .45) + .14 * exp(-dot(d, d) * .025);"
+      ],
+      [
+        37,
+        "      col += mix(vec3(.48, .76, 1.), vec3(1., .76, .40), float(j) / 2.) * spark;"
+      ],
+      [
+        38,
+        "    }"
+      ],
+      [
+        39,
+        "    float streak = exp(-pow((r - rr) / .8, 2.)) *"
+      ]
+    ],
+    "first": 33,
+    "last": 39,
+    "sha256": "89918c309fd8fb248721316ace00aff98fa9cd46458986117285effce953c4a2"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "create_orbital_planetary.py",
+    "label": "PLANET POSITION + RADIUS MAPPING",
+    "source_lines": [
+      [
+        161,
+        "for b, (x, y, r) in zip(bodies, layout):"
+      ],
+      [
+        162,
+        "    b['x'] = x * 25 / 24"
+      ],
+      [
+        163,
+        "    b['y'] = y * 25 / 24"
+      ],
+      [
+        164,
+        "    b['radius'] = r * 25 / 24"
+      ],
+      [
+        166,
+        "    b['outer_radius'] = b['radius'] * (1.06 if b['name'] != 'Sun' else 1.23)"
+      ]
+    ],
+    "first": 161,
+    "last": 166,
+    "source_sha256": "ff77d4969e88d8c0030492573714913731438595ca952d355664532ebdfbbe8c"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "create_orbital_planetary.py",
+    "label": "SOLAR SEAL / CENTRAL PENTAGRAM",
+    "source_lines": [
+      [
+        569,
+        "        pent(x, y, r * 0.34, c, 0.68, 0.8, phase)"
+      ],
+      [
+        570,
+        "        circ(x, y, r * 0.19, c, 0.56, 0.7)"
+      ]
+    ],
+    "first": 569,
+    "last": 570,
+    "source_sha256": "ff77d4969e88d8c0030492573714913731438595ca952d355664532ebdfbbe8c"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "create_orbital_planetary.py",
+    "label": "JUPITER / SEVEN-NODE CHORDS",
+    "source_lines": [
+      [
+        598,
+        "    elif body == 'Jupiter':"
+      ],
+      [
+        599,
+        "        q = [polar(x, y, r * 0.88, phase + TAU * k / 7) for k in range(7)]"
+      ],
+      [
+        600,
+        "        for k in range(7):"
+      ],
+      [
+        601,
+        "            line(q[k], q[(k + 3) % 7], c, 0.62, 0.65)"
+      ],
+      [
+        602,
+        "        for k in range(3):"
+      ],
+      [
+        603,
+        "            ellipse("
+      ],
+      [
+        604,
+        "                x,"
+      ],
+      [
+        605,
+        "                y,"
+      ],
+      [
+        606,
+        "                r * 0.79,"
+      ],
+      [
+        607,
+        "                r * (inner_ratio * 0.5 + k * 0.12),"
+      ],
+      [
+        608,
+        "                phase + k * 0.55,"
+      ],
+      [
+        609,
+        "                c,"
+      ],
+      [
+        610,
+        "                0.5,"
+      ],
+      [
+        611,
+        "                0.6,"
+      ],
+      [
+        612,
+        "            )"
+      ],
+      [
+        613,
+        "        circ(x, y, r * 0.40, c, 0.5, 0.55)"
+      ]
+    ],
+    "first": 598,
+    "last": 613,
+    "source_sha256": "ff77d4969e88d8c0030492573714913731438595ca952d355664532ebdfbbe8c"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "create_orbital_planetary.py",
+    "label": "REFERENCE CONSTELLATION NETWORK",
+    "source_lines": [
+      [
+        464,
+        "for i, j in ref_edges:"
+      ],
+      [
+        465,
+        "    line(nodes[i], nodes[j], op=0.48, w=0.65)"
+      ],
+      [
+        466,
+        "for i, (x, y) in enumerate(nodes):"
+      ],
+      [
+        467,
+        "    circ(x, y, 2.1 if i not in [2, 4] else 3.6, op=0.95, w=0, fill=ink)"
+      ]
+    ],
+    "first": 464,
+    "last": 467,
+    "source_sha256": "ff77d4969e88d8c0030492573714913731438595ca952d355664532ebdfbbe8c"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "create_orbital_planetary.py",
+    "label": "MOON ORBITS / PLANET CONNECTIONS",
+    "source_lines": [
+      [
+        700,
+        "        orbit = outer + 22 + (j % 2) * 18"
+      ],
+      [
+        701,
+        "        mx = x + orbit * math.cos(t)"
+      ],
+      [
+        702,
+        "        my = y + orbit * math.sin(t) * 0.78"
+      ],
+      [
+        704,
+        "        mr = 3 + 6 * (d / 5262.4) ** 0.38"
+      ],
+      [
+        705,
+        "        line(polar(x, y, r * 0.87, t), (mx, my), c, 0.6, 0.6)"
+      ],
+      [
+        706,
+        "        circ(mx, my, mr + 3, c, 0.36, 0.5)"
+      ],
+      [
+        707,
+        "        circ(mx, my, mr, c, 0.85, 0.6)"
+      ]
+    ],
+    "first": 700,
+    "last": 707,
+    "source_sha256": "ff77d4969e88d8c0030492573714913731438595ca952d355664532ebdfbbe8c"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "animate.py",
+    "label": "Local seal centers",
+    "source_lines": [
+      [
+        10,
+        "CENTERS = ["
+      ],
+      [
+        11,
+        "    (607.2916666666666, 510.4166666666667, 218.75),"
+      ],
+      [
+        12,
+        "    (96.875, 587.5, 27.083333333333332),"
+      ],
+      [
+        13,
+        "    (346.875, 116.66666666666667, 45.833333333333336),"
+      ],
+      [
+        14,
+        "    (195.83333333333334, 790.625, 51.041666666666664),"
+      ],
+      [
+        15,
+        "    (898.9583333333334, 746.875, 33.333333333333336),"
+      ],
+      [
+        16,
+        "    (1182.2916666666667, 275.0, 113.54166666666667),"
+      ],
+      [
+        17,
+        "    (1041.6666666666667, 494.7916666666667, 66.66666666666667),"
+      ],
+      [
+        18,
+        "    (1481.25, 663.5416666666666, 72.91666666666667),"
+      ],
+      [
+        19,
+        "    (1390.625, 475.0, 36.458333333333336),"
+      ],
+      [
+        20,
+        "]"
+      ],
+      [
+        22,
+        "DURATION = 12"
+      ]
+    ],
+    "first": 10,
+    "last": 22,
+    "sha256": "ec851c69fd5dbbaff6ce4d8105828edd6f0cd974d34ff103ea0769cf99217bf2"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "loop_renderer.py",
+    "label": "Rotation and breathing",
+    "source_lines": [
+      [
+        208,
+        "            angle = rotation * math.sin(phase + i * 0.65) + 0.025 * math.sin("
+      ],
+      [
+        209,
+        "                2 * phase + i"
+      ],
+      [
+        210,
+        "            )"
+      ],
+      [
+        211,
+        "            zoom = 1 + 0.012 * math.sin(phase + i * 0.8)"
+      ],
+      [
+        212,
+        "            layer_shader[\"shine\"] = 1.0"
+      ],
+      [
+        213,
+        "            draw_layer("
+      ]
+    ],
+    "first": 208,
+    "last": 213,
+    "sha256": "3869a35a7e75161d5ea0ea87e221c2281724474dc48f46c0dd906522ce715782"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "animation_background.glsl",
+    "label": "Nebula displacement",
+    "source_lines": [
+      [
+        11,
+        "  vec2 flow = flow_amount * .028 *"
+      ],
+      [
+        12,
+        "              vec2(sin(q.y * 9. + phase) + .4 * cos(q.x * 13. - phase * 2.),"
+      ],
+      [
+        13,
+        "                   cos(q.x * 8. - phase) + .4 * sin(q.y * 14. + phase * 2.));"
+      ],
+      [
+        14,
+        "  vec3 a = texture(neb, clamp(q + flow, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        15,
+        "  vec3 b = texture(neb, clamp(q - flow * .55, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ]
+    ],
+    "first": 11,
+    "last": 19,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "animation_background.glsl",
+    "label": "Light and cloud mixing",
+    "source_lines": [
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ],
+      [
+        25,
+        "}"
+      ]
+    ],
+    "first": 19,
+    "last": 26,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "animation_background.glsl",
+    "label": "Periodic atmosphere",
+    "source_lines": [
+      [
+        16,
+        "  float wave = sin(q.x * 11. + phase) * cos(q.y * 7. - phase);"
+      ],
+      [
+        17,
+        "  vec2 flow2 = flow_amount * .016 *"
+      ],
+      [
+        18,
+        "               vec2(cos(q.y * 15. - phase * 2.), sin(q.x * 12. + phase));"
+      ],
+      [
+        19,
+        "  vec3 far = texture(neb, clamp(q + flow2, vec2(.001), vec2(.999))).rgb;"
+      ],
+      [
+        20,
+        "  vec3 cloud = mix(mix(a, b, .35 + .15 * sin(phase)), far, .2);"
+      ],
+      [
+        21,
+        "  float shafts = pow("
+      ],
+      [
+        22,
+        "      max(0., sin(q.x * 18. + q.y * 7. + phase + sin(q.y * 5. - phase))), 12.);"
+      ],
+      [
+        23,
+        "  frag ="
+      ],
+      [
+        24,
+        "      vec4(cloud * (1.06 + .20 * wave) + vec3(.012, .025, .042) * shafts, 1.);"
+      ]
+    ],
+    "first": 16,
+    "last": 24,
+    "sha256": "dc657c19bc12be34ca64a01ac26985bba50ddfd06e62f2ab0ad6caf1301b1c44"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "animation_layer.glsl",
+    "label": "Local rotation",
+    "source_lines": [
+      [
+        10,
+        "  vec2 p = (uv - center) * vec2(1600., 900.);"
+      ],
+      [
+        11,
+        "  mat2 r = mat2(cos(angle), sin(angle), -sin(angle), cos(angle));"
+      ],
+      [
+        12,
+        "  vec2 t = center + r * p / zoom / vec2(1600., 900.);"
+      ],
+      [
+        13,
+        "  vec4 col = texture(layer, t);"
+      ],
+      [
+        14,
+        "  if (any(lessThan(t, vec2(0.))) || any(greaterThan(t, vec2(1.))))"
+      ],
+      [
+        15,
+        "    col = vec4(0.);"
+      ],
+      [
+        16,
+        "  float theta = atan(p.y, p.x);"
+      ],
+      [
+        17,
+        "  float sweep = pow(.5 + .5 * cos(theta - phase * 2. - length(p) * .014), 24.);"
+      ]
+    ],
+    "first": 10,
+    "last": 17,
+    "sha256": "6ce27c5d472103666b99fbb36c43e1eb7147784566c2ceb16f9211d22cffae73"
+  },
+  {
+    "project": "planetary-grimoire",
+    "file": "animation_sparks.glsl",
+    "label": "Orbiting lights",
+    "source_lines": [
+      [
+        33,
+        "      float a = phase * (1. + mod(n, 2.)) + n + float(j) * 2.0943951;"
+      ],
+      [
+        34,
+        "      vec2 orbit = vec2(cos(a), sin(a)) * (rr * (.72 + float(j) * .18));"
+      ],
+      [
+        35,
+        "      vec2 d = p - orbit;"
+      ],
+      [
+        36,
+        "      float spark = exp(-dot(d, d) * .45) + .14 * exp(-dot(d, d) * .025);"
+      ],
+      [
+        37,
+        "      col += mix(vec3(.48, .76, 1.), vec3(1., .76, .40), float(j) / 2.) * spark;"
+      ],
+      [
+        38,
+        "    }"
+      ],
+      [
+        39,
+        "    float streak = exp(-pow((r - rr) / .8, 2.)) *"
+      ]
+    ],
+    "first": 33,
+    "last": 39,
+    "sha256": "89918c309fd8fb248721316ace00aff98fa9cd46458986117285effce953c4a2"
+  }
+]

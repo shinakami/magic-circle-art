@@ -1,0 +1,21 @@
+{
+  "mp4": "Arcadia_orbital_dense_Loop.mp4",
+  "gif": "Arcadia_orbital_dense_Loop.gif",
+  "size": [
+    3840,
+    2160
+  ],
+  "fps": 25,
+  "duration": 12,
+  "gif_width": 1280,
+  "gif_fps": 12.5,
+  "gif_frames": 150,
+  "gif_duration_ms": 12000,
+  "exact_loop_closure": true,
+  "moving_seals": 7,
+  "source_svg": "Arcadia_orbital_dense.svg",
+  "full_mp4_decode": true,
+  "frame_difference": 7.336778428819445,
+  "mp4_bytes": 19705433,
+  "gif_bytes": 45803135
+}

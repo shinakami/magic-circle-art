@@ -3,9 +3,9 @@ setlocal
 cd /d "%~dp0"
 where py >nul 2>nul
 if errorlevel 1 (
-  python launch.py
+  python launch.py %*
 ) else (
-  py -3 launch.py
+  py -3 launch.py %*
 )
 if errorlevel 1 (
   echo Build failed. Please read the error above.

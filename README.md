@@ -1,6 +1,6 @@
 # Magic Circle Art
 
-Five reproducible mathematical art projects built with Python, SVG, and GLSL. Includes Chinese source comments, editing guides, and rendered PNG/SVG examples.
+Five reproducible mathematical art projects built with Python, SVG, and GLSL. Includes Chinese source comments, editing guides, PNG/SVG artwork, MP4/GIF loops, and an animated portfolio film.
 
 五個非生成式數學魔法陣藝術專案，包含中文程式註解、參數修改說明，以及每個作品的 PNG／SVG 成圖樣版。
 
@@ -9,15 +9,16 @@ Five reproducible mathematical art projects built with Python, SVG, and GLSL. In
 1. Download or clone this repository on Windows with Python 3.12 installed.
 2. Open one folder under `projects/` and double-click `Run.cmd`.
 3. The launcher checks pinned dependencies and installs them into a local `.venv` if needed. Initial setup may require network access.
-4. New renders are written to that project's `outputs/` folder. Committed examples are kept separately in `samples/`.
+4. The default build creates PNG, SVG, a 12-second 3840×2160 / 25fps MP4, and a 1280×720 / 12.5fps looping GIF. Use `Run.cmd --static` for stills or `Run.cmd --animation` to animate an existing SVG.
+5. New renders are written to that project's `outputs/` folder. Committed examples are kept separately in `samples/`.
 
 也可以在各專案資料夾執行 `py -3 launch.py`。完整素材用途、構圖、線條、顏色參數及 GLSL 切換方式，請閱讀各專案 `README.txt`。
 
 ## Rendering architecture / 繪圖分工
 
-Python computes geometry, straight connections, particles, labels, and SVG composition. `resvg_py` renders the SVG to PNG. Four projects use ModernGL to run GLSL background shaders; Original Reference uses Python/SVG only.
+Python computes geometry, straight connections, particles, labels, and SVG composition. `resvg_py` renders the SVG to PNG. Four projects use ModernGL to run GLSL background shaders; Original Reference uses Python/SVG for its static artwork. All five projects now use GLSL for animation.
 
-Final renders default to the bundled, previously Adobe-adjusted backgrounds. Changing GLSL alone does not automatically replace those backgrounds. The per-project guides explain how to render and use a new shader background. Planetary Grimoire runs GPU rendering only with `--background`.
+Final renders default to the bundled, previously Adobe-adjusted backgrounds. Changing GLSL alone does not automatically replace those backgrounds. The per-project guides explain how to render and use a new shader background. Planetary Grimoire regenerates its static shader background only with `--background`; its animation shaders run normally in the default build.
 
 GLSL rendering requires an OpenGL 3.3-capable driver. SVG geometry and labels are editable; bundled raster backgrounds are embedded images, not vector paths. Planetary positions and VIS/NIR values are artistic models rather than measured spectra or astronomical scale diagrams.
 
@@ -53,3 +54,21 @@ GLSL rendering requires an OpenGL 3.3-capable driver. SVG geometry and labels ar
 
 [Project](projects/planetary-grimoire) · [PNG](projects/planetary-grimoire/samples/Planetary_Grimoire.png) · [SVG](projects/planetary-grimoire/samples/Planetary_Grimoire.svg) · [Editing guide](projects/planetary-grimoire/README.txt)
 
+
+## Animation samples / 動態樣版
+
+Each loop uses original SVG layers with periodic rotation, breathing light, orbital particles and GLSL background movement. No generated imagery is used.
+
+- **original-reference**: [4K MP4](projects/original-reference/samples/Arcadia_orbital_dense_Loop.mp4) · [GIF](projects/original-reference/samples/Arcadia_orbital_dense_Loop.gif)
+- **sidereal-atlas**: [4K MP4](projects/sidereal-atlas/samples/Sidereal_Atlas_Loop.mp4) · [GIF](projects/sidereal-atlas/samples/Sidereal_Atlas_Loop.gif)
+- **tree-of-life**: [4K MP4](projects/tree-of-life/samples/Tree_of_Life_Loop.mp4) · [GIF](projects/tree-of-life/samples/Tree_of_Life_Loop.gif)
+- **orbital-station**: [4K MP4](projects/orbital-station/samples/Orbital_Station_Loop.mp4) · [GIF](projects/orbital-station/samples/Orbital_Station_Loop.gif)
+- **planetary-grimoire**: [4K MP4](projects/planetary-grimoire/samples/Planetary_Grimoire_Loop.mp4) · [GIF](projects/planetary-grimoire/samples/Planetary_Grimoire_Loop.gif)
+
+## Galaxy World / 作品介紹影片
+
+![Film layout](media/film_preview.jpg)
+
+[Watch/download MP4](media/Galaxy_World_Magic_Circle_Art.mp4) · [Rendering source and instructions](film/README.md)
+
+完整曲長約 2 分 12 秒，1080p / 30fps。五個作品從幾何生成與連線發展成完整動態；Python 與 GLSL 分區呈現，使用 58 段實際專案原始碼。

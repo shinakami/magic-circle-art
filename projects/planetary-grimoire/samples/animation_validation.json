@@ -1,0 +1,17 @@
+{
+  "mp4": "Planetary_Grimoire_Loop.mp4",
+  "gif": "Planetary_Grimoire_Loop.gif",
+  "size": [
+    3840,
+    2160
+  ],
+  "fps": 25,
+  "duration": 12,
+  "gif_width": 1280,
+  "gif_fps": 12.5,
+  "gif_frames": 150,
+  "gif_duration_ms": 12000,
+  "exact_loop_closure": true,
+  "moving_seals": 9,
+  "source_svg": "Planetary_Grimoire.svg"
+}

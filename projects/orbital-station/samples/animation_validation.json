@@ -1,0 +1,21 @@
+{
+  "mp4": "Orbital_Station_Loop.mp4",
+  "gif": "Orbital_Station_Loop.gif",
+  "size": [
+    3840,
+    2160
+  ],
+  "fps": 25,
+  "duration": 12,
+  "gif_width": 1280,
+  "gif_fps": 12.5,
+  "gif_frames": 150,
+  "gif_duration_ms": 12000,
+  "exact_loop_closure": true,
+  "moving_seals": 5,
+  "source_svg": "Orbital_Station.svg",
+  "full_mp4_decode": true,
+  "frame_difference": 5.216806640625,
+  "mp4_bytes": 17812685,
+  "gif_bytes": 45317241
+}

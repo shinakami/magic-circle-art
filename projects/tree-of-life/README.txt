@@ -1,11 +1,11 @@
-﻿03_生命樹_Tree_of_Life
+03_生命樹_Tree_of_Life
 ============================================================
 
 【執行方式】
 1. Windows 安裝 Python 3；本機以 Python 3.12 驗證。雙擊本資料夾的 Run.cmd。
 2. Run.cmd 自動切到自身資料夾，優先用 py -3，找不到 py 時改用 python。
 3. launch.py 檢查 requirements.txt 的固定版本。符合時直接執行；否則建立本專案 .venv 並用 pip 安裝依賴（首次需要網路）。
-4. 成功後 PNG、SVG 與預覽位於自動建立的 outputs。再次執行會覆寫同名輸出，保留喜歡的版本請先另存。
+4. 成功後 PNG、SVG、MP4、GIF 與預覽位於自動建立的 outputs。再次執行會覆寫同名輸出，保留喜歡的版本請先另存。
 命令列替代方式：在此資料夾開啟終端機，執行 py -3 launch.py。
 需要手動管理環境時：
   py -3 -m venv .venv
@@ -88,7 +88,7 @@ Python／GLSL 分工：
 • sys：取得目前 Python 路徑及回傳執行結果。
 • venv：依賴不符合時建立專案內的 .venv。
 • os：build.py 切換工作目錄；runpy：執行主繪圖腳本。
-流程：Run.cmd → launch.py（依賴檢查／安裝）→ build.py → 主繪圖 Python → outputs。
+流程：Run.cmd → launch.py（依賴檢查／安裝）→ build.py → 主繪圖 Python → animate.py → loop_renderer.py → outputs（PNG / SVG / MP4 / GIF）。
 GLSL 是 GPU 著色器語言，不是 Python 模組；ModernGL 是 Python 與 OpenGL 的介面。
 
 【排錯】
@@ -98,3 +98,45 @@ GLSL 是 GPU 著色器語言，不是 Python 模組；ModernGL 是 Python 與 Op
 找不到素材：確認 assets 完整且名稱未改；路徑以主程式所在資料夾為準。
 字體差異：預設使用 Consolas，缺字體時可能替代，影響字寬與排版。
 畫面程式碼擠在一起：優先縮小字級或調整文字軌道位置，而非只放大輸出解析度。
+
+
+【循環動畫：MP4 + GIF】
+雙擊 Run.cmd：依序輸出 PNG、SVG，再以該 SVG 的圖層產生 MP4 和 GIF。
+動畫沿用參考影片的局部旋轉、呼吸展開、環形掃光、軌道光點與背景流動；文字固定。
+所有幾何均來自本專案 SVG，GLSL 以週期函數處理動態；不使用生成式影像。
+預設 12 秒無聲無縫循環；MP4 3840×2160 / 25fps，GIF 1280×720 / 12.5fps。
+GIF 無限重播；MP4 需由播放器啟用循環播放。沒有加入音樂。
+輸出 outputs/Tree_of_Life_Loop.mp4、同名 .gif，以及預覽 JPG、animation_validation.json。
+重新執行會更新同名成品；動畫完整完成後才替換正式 MP4/GIF。
+
+命令列（在專案資料夾執行）：
+  Run.cmd --static          只重做靜態 PNG / SVG
+  Run.cmd --animation       使用現有 outputs SVG，只重做動畫
+  Run.cmd --width 1920      完整流程，動畫改為 1920×1080
+  py -3 launch.py           不暫停的完整流程，供批次執行
+  py -3 animate.py --duration 12 --width 1920 --fps 25 --gif-width 960 --gif-fps 12.5
+最後一種須先完成靜態輸出，並已安裝 requirements。duration*fps 須為整數。
+首次依賴安裝需要網路；imageio-ffmpeg 內附 FFmpeg，不需要自行設定 PATH。
+需支援 OpenGL 3.3 的顯示卡與驅動；4K 分層動畫比靜態繪圖耗時且需要較多顯示記憶體。
+若記憶體不足，可使用 --width 1920。各專案獨立，不依賴工作區或其他專案。
+
+【動畫程式與參數】
+animate.py：本專案入口。CENTERS 是法陣中心與半徑，修改靜態構圖後請同步修改。
+DURATION/FPS/WIDTH：循環秒數、MP4 幀率、寬度；高度維持 16:9。
+GIF_WIDTH/GIF_FPS：GIF 尺寸與幀率。ROTATION：旋轉弧度振幅；FLOW：星雲流動幅度。
+loop_renderer.py：讀取 SVG，分離背景、連線、文字與局部法陣；上傳 GPU、編碼及驗證。
+其中 frame 的 zoom=1+0.012*sin(...) 控制呼吸展開；alpha 與 shine 控制亮度。
+長距離連線保留固定位置、以掃光產生亮度變化；文字固定，保持程式碼易讀。
+animation_background.glsl：波形位移、星雲亮暗與色光；.028/.016 為位移幅度。
+animation_layer.glsl：angle/zoom 控制法陣；shine、sweep 指數控制掃光強度與寬度。
+animation_sparks.glsl：centers/radii 軌道、j<3 光點數量、vec3 光色；exp 指數控制光暈。
+線條幾何、粗細與基礎色仍在原始繪圖 Python；修改後需重跑完整 Run.cmd。
+phase=2*pi*t/DURATION；整數倍 phase 保持循環閉合，改成非整數倍可能產生接縫。
+
+【新增動畫模組與分工】
+imageio_ffmpeg（套件 imageio-ffmpeg）：提供內附 FFmpeg，輸出 H.264 MP4 與全片色盤 GIF。
+moderngl：建立 OpenGL 3.3 上下文，執行三支動畫 GLSL，逐幀讀回像素。
+numpy：整理頂點、法陣中心及半徑陣列。resvg_py：將原始 SVG 各層轉成透明紋理。
+Pillow：讀取紋理、輸出預覽、驗證 GIF 幀數、長度及重播標記。
+Python 標準庫 pathlib/xml/copy/re/math：路徑、SVG 分層及週期時間；subprocess：編碼流程。
+Python 決定構圖分層、參數與時間；GLSL 負責每個像素的變形、旋轉、光暈及合成。

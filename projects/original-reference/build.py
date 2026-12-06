@@ -1,12 +1,25 @@
-# 【建置入口】建立輸出目錄，再執行主繪圖程式；本檔不調整構圖或顏色。
+"""完整輸出流程：靜態繪圖 → SVG 分層動畫 → MP4 / GIF。"""
 
 from pathlib import Path
-import os, runpy
+import argparse
+import os
+import runpy
+import subprocess
+import sys
 
 P = Path(__file__).resolve().parent
-# 【工作目錄】讓相對路徑以專案為基準。
 os.chdir(P)
-(P / 'outputs').mkdir(exist_ok=True)
-# 【開始繪圖】實際圖樣與參數請到此處指定的主程式修改。
-runpy.run_path(str(P / 'design_orbital_dense.py'), run_name='__main__')
-print('PNG / SVG: ' + str(P / 'outputs'))
+(P / "outputs").mkdir(exist_ok=True)
+parser = argparse.ArgumentParser(description=__doc__)
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--static", action="store_true", help="只輸出 PNG / SVG")
+mode.add_argument("--animation", action="store_true", help="使用現有 SVG，只重做動畫")
+args, animation_args = parser.parse_known_args()
+if not args.animation:
+    sys.argv = [str(P / "design_orbital_dense.py")]
+    runpy.run_path(sys.argv[0], run_name="__main__")
+if not args.static:
+    subprocess.run(
+        [sys.executable, str(P / "animate.py")] + animation_args, cwd=P, check=True
+    )
+print("Done: " + str(P / "outputs"))
