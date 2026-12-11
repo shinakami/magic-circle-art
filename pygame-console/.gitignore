@@ -1,0 +1,14 @@
+/.venv/
+/.cache/
+/upstream/
+/__pycache__/
+*.py[cod]
+*.log
+/*-verification.json
+/verification.json
+/load-errors.json
+/preview.png
+/native-zoom-preview.png
+/zoom-before.png
+/zoom-after.png
+/zoom-comparison.png
