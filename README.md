@@ -1,8 +1,8 @@
 # Magic Circle Art
 
-Five reproducible mathematical art projects built with Python, SVG, and GLSL. Includes Chinese source comments, editing guides, PNG/SVG artwork, and MP4/GIF loops.
+Six reproducible mathematical art projects built with Python, SVG, and GLSL. Includes Chinese source comments, editing guides, PNG/SVG artwork, and MP4/GIF loops.
 
-五個非生成式數學魔法陣藝術專案，包含中文程式註解、參數修改說明，以及每個作品的 PNG／SVG 成圖樣版。
+六個非生成式數學魔法陣藝術專案，包含中文程式註解、參數修改說明，以及每個作品的 PNG／SVG 成圖樣版。
 
 ## Quick start / 執行方式
 
@@ -16,9 +16,9 @@ Five reproducible mathematical art projects built with Python, SVG, and GLSL. In
 
 ## Rendering architecture / 繪圖分工
 
-Python computes geometry, straight connections, particles, labels, and SVG composition. `resvg_py` renders the SVG to PNG. Four projects use ModernGL to run GLSL background shaders; Original Reference uses Python/SVG for its static artwork. All five projects now use GLSL for animation.
+Python computes geometry, straight connections, particles, labels, and SVG composition. `resvg_py` renders the SVG to PNG. Five projects use ModernGL to run GLSL background shaders; Original Reference uses Python/SVG for its static artwork. All six projects use GLSL for animation.
 
-Final renders default to the bundled, previously Adobe-adjusted backgrounds. Changing GLSL alone does not automatically replace those backgrounds. The per-project guides explain how to render and use a new shader background. Planetary Grimoire regenerates its static shader background only with `--background`; its animation shaders run normally in the default build.
+Christmas Tree renders its background directly from GLSL on each static build. Sidereal Atlas, Tree of Life, Orbital Station, and Planetary Grimoire default to bundled Adobe-adjusted backgrounds. Changing GLSL alone does not automatically replace those backgrounds. The per-project guides explain how to render and use a new shader background. Planetary Grimoire regenerates its static shader background only with `--background`; its animation shaders run normally in the default build.
 
 GLSL rendering requires an OpenGL 3.3-capable driver. SVG geometry and labels are editable; bundled raster backgrounds are embedded images, not vector paths. Planetary positions and VIS/NIR values are artistic models rather than measured spectra or astronomical scale diagrams.
 
@@ -54,6 +54,11 @@ GLSL rendering requires an OpenGL 3.3-capable driver. SVG geometry and labels ar
 
 [Project](projects/planetary-grimoire) · [PNG](projects/planetary-grimoire/samples/Planetary_Grimoire.png) · [SVG](projects/planetary-grimoire/samples/Planetary_Grimoire.svg) · [Editing guide](projects/planetary-grimoire/README.txt)
 
+### Christmas Tree / 聖誕樹
+
+![Christmas Tree](projects/christmas-tree/samples/preview.jpg)
+
+[Project](projects/christmas-tree) · [PNG](projects/christmas-tree/samples/Christmas_Tree.png) · [SVG](projects/christmas-tree/samples/Christmas_Tree.svg) · [Editing guide](projects/christmas-tree/README.txt)
 
 ## Animation samples / 動態樣版
 
@@ -64,3 +69,4 @@ Each loop uses original SVG layers with periodic rotation, breathing light, orbi
 - **tree-of-life**: [4K MP4](projects/tree-of-life/samples/Tree_of_Life_Loop.mp4) · [GIF](projects/tree-of-life/samples/Tree_of_Life_Loop.gif)
 - **orbital-station**: [4K MP4](projects/orbital-station/samples/Orbital_Station_Loop.mp4) · [GIF](projects/orbital-station/samples/Orbital_Station_Loop.gif)
 - **planetary-grimoire**: [4K MP4](projects/planetary-grimoire/samples/Planetary_Grimoire_Loop.mp4) · [GIF](projects/planetary-grimoire/samples/Planetary_Grimoire_Loop.gif)
+- **christmas-tree**: [4K MP4](projects/christmas-tree/samples/Christmas_Tree_Loop.mp4) · [GIF](projects/christmas-tree/samples/Christmas_Tree_Loop.gif)
