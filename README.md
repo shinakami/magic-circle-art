@@ -1,8 +1,8 @@
 # Magic Circle Art
 
-Six reproducible mathematical art projects built with Python, SVG, and GLSL. Includes Chinese source comments, editing guides, PNG/SVG artwork, and MP4/GIF loops.
+Seven reproducible mathematical art projects built with Python, SVG, and GLSL. Includes Chinese source comments, editing guides, PNG/SVG artwork, and MP4/GIF loops.
 
-六個非生成式數學魔法陣藝術專案，包含中文程式註解、參數修改說明，以及每個作品的 PNG／SVG 成圖樣版。
+七個非生成式數學魔法陣藝術專案，包含中文程式註解、參數修改說明，以及每個作品的 PNG／SVG 成圖樣版。
 
 ## Quick start / 執行方式
 
@@ -16,9 +16,9 @@ Six reproducible mathematical art projects built with Python, SVG, and GLSL. Inc
 
 ## Rendering architecture / 繪圖分工
 
-Python computes geometry, straight connections, particles, labels, and SVG composition. `resvg_py` renders the SVG to PNG. Five projects use ModernGL to run GLSL background shaders; Original Reference uses Python/SVG for its static artwork. All six projects use GLSL for animation.
+Python computes geometry, straight connections, particles, labels, and SVG composition. `resvg_py` renders the SVG to PNG. Six projects use ModernGL to run GLSL background shaders. Original Reference uses Python/SVG for its static artwork. All seven projects use GLSL for animation.
 
-Christmas Tree renders its background directly from GLSL on each static build. Sidereal Atlas, Tree of Life, Orbital Station, and Planetary Grimoire default to bundled Adobe-adjusted backgrounds. Changing GLSL alone does not automatically replace those backgrounds. The per-project guides explain how to render and use a new shader background. Planetary Grimoire regenerates its static shader background only with `--background`; its animation shaders run normally in the default build.
+Christmas Tree renders its background directly from GLSL on each static build. Euler Identity reuses its Golden Nebula background and renders it again when the PNG is missing or the shader or Python renderer has changed. Sidereal Atlas, Tree of Life, Orbital Station, and Planetary Grimoire default to bundled Adobe-adjusted backgrounds. Changing GLSL alone does not automatically replace those backgrounds. The per-project guides explain how to render and use a new shader background. Planetary Grimoire regenerates its static shader background only with `--background`; its animation shaders run normally in the default build.
 
 GLSL rendering requires an OpenGL 3.3-capable driver. SVG geometry and labels are editable; bundled raster backgrounds are embedded images, not vector paths. Planetary positions and VIS/NIR values are artistic models rather than measured spectra or astronomical scale diagrams.
 
@@ -60,6 +60,12 @@ GLSL rendering requires an OpenGL 3.3-capable driver. SVG geometry and labels ar
 
 [Project](projects/christmas-tree) · [PNG](projects/christmas-tree/samples/Christmas_Tree.png) · [SVG](projects/christmas-tree/samples/Christmas_Tree.svg) · [Editing guide](projects/christmas-tree/README.txt)
 
+### Euler Identity / 歐拉恆等式
+
+![Euler Identity](projects/euler-identity/samples/preview.jpg)
+
+[Project](projects/euler-identity) · [PNG](projects/euler-identity/samples/Euler_Identity.png) · [SVG](projects/euler-identity/samples/Euler_Identity.svg) · [Editing guide](projects/euler-identity/README.txt)
+
 ## Animation samples / 動態樣版
 
 Each loop uses original SVG layers with periodic rotation, breathing light, orbital particles and GLSL background movement. No generated imagery is used.
@@ -70,3 +76,4 @@ Each loop uses original SVG layers with periodic rotation, breathing light, orbi
 - **orbital-station**: [4K MP4](projects/orbital-station/samples/Orbital_Station_Loop.mp4) · [GIF](projects/orbital-station/samples/Orbital_Station_Loop.gif)
 - **planetary-grimoire**: [4K MP4](projects/planetary-grimoire/samples/Planetary_Grimoire_Loop.mp4) · [GIF](projects/planetary-grimoire/samples/Planetary_Grimoire_Loop.gif)
 - **christmas-tree**: [4K MP4](projects/christmas-tree/samples/Christmas_Tree_Loop.mp4) · [GIF](projects/christmas-tree/samples/Christmas_Tree_Loop.gif)
+- **euler-identity**: [4K MP4](projects/euler-identity/samples/Euler_Identity_Loop.mp4) · [GIF](projects/euler-identity/samples/Euler_Identity_Loop.gif)
